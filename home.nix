@@ -1,7 +1,7 @@
 { config, pkgs, ... }: {
   # Home Manager configuration
-  home.username = "jakezahm3";
-  home.homeDirectory = "/home/jakezahm3";
+  home.username = "jzahm";
+  home.homeDirectory = "/home/jzahm";
   home.stateVersion = "26.05"; # or your current version
 
   # nvf configuration
@@ -15,4 +15,4 @@
       };
     };
   };
-
+}
