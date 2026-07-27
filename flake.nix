@@ -7,7 +7,7 @@
 
   outputs = { nixpkgs, home-manager, nvf, ... }: {
     # ↓ this is your home output in the flake schema, expected by home-manager
-    "jzahm@gmail.com" = home-manager.lib.homeManagerConfiguration {
+    "jakezahm3@gmail.com" = home-manager.lib.homeManagerConfiguration {
       pkgs = nixpkgs.legacyPackages.x86_64-linux;
       modules = [
         nvf.homeManagerModules.default # <- this imports the home-manager module that provides the options
