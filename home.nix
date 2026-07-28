@@ -20,13 +20,13 @@
     fzf
     bat
     eza
-    
+    yazi 
     # System utilities
     curl
     wget
     unzip
     zip
-    
+
     # Other useful tools
     tree
     jq
@@ -37,10 +37,17 @@
     enable = true;
     settings = {
       vim = {
-        viAlias = false;
+        viAlias = true;
         vimAlias = true;
         withNodeJs = true;
         withPython3 = true;
+        lazy.enable = true;
+        lazy.enableLznAutoRequire = true;
+
+
+        utility.oil-nvim = {
+          enable = true;
+        };
 
         utility.yazi-nvim = {
           enable = true;
@@ -60,6 +67,21 @@
 
         autocomplete.blink-cmp = {
           enable = true;
+          setupOpts = {
+            keymap = {
+              # Accept ghost text with Tab when visible
+              "<Tab>" = ["snippet_forward" "fallback"];
+            };
+            sources = {
+              default = ["lsp" "path" "snippets" "supermaven"];
+              providers = {
+                supermaven = {
+                  name = "supermaven";
+                  module = "blink.cmp.sources.supermaven";
+                };
+              };
+            };
+          };
         };
 
         # Which-key for keybinding assistance
