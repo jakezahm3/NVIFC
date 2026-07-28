@@ -7,6 +7,11 @@
 
   outputs = { nixpkgs, home-manager, nvf, ... }: {
     homeConfigurations."jzahm" = home-manager.lib.homeManagerConfiguration {
+      packages.x86_64-linux.neovim =
+      (nvf.lib.neovimConfiguration {
+        pkgs = import nixpkgs { system = "x86_64-linux"; };
+        modules = [ ./nvf-config.nix ];
+      }).neovim;
       pkgs = nixpkgs.legacyPackages.x86_64-linux;
       modules = [
         nvf.homeManagerModules.default #homd.nix <- this imports the home-manager module that provides the options
