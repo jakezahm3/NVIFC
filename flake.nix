@@ -6,10 +6,10 @@
   };
 
   outputs = { nixpkgs, home-manager, nvf, ... }: {
-    homeConfigurations."jzahm.home.arpa" = home-manager.lib.homeManagerConfiguration {
+    homeConfigurations."jzahm" = home-manager.lib.homeManagerConfiguration {
       pkgs = nixpkgs.legacyPackages.x86_64-linux;
       modules = [
-        nvf.homeManagerModules.default # <- this imports the home-manager module that provides the options
+        nvf.homeManagerModules.default #homd.nix <- this imports the home-manager module that provides the options
         ./home.nix # <- your home entrypoint, `programs.nvf.*` may be defined here
       ];
     };
