@@ -1,8 +1,36 @@
-{ config, pkgs, ... }: {
+{
+  config,
+  pkgs,
+  ...
+}: {
   # Home Manager configuration
   home.username = "jzahm";
   home.homeDirectory = "/home/jzahm";
   home.stateVersion = "26.05"; # or your current version
+
+  # Packages from nixpkgs
+  home.packages = with pkgs; [
+    # Development tools
+    git
+    gh
+    tmux
+    htop
+    ripgrep
+    fd
+    fzf
+    bat
+    eza
+    
+    # System utilities
+    curl
+    wget
+    unzip
+    zip
+    
+    # Other useful tools
+    tree
+    jq
+  ];
 
   # nvf configuration
   programs.nvf = {
@@ -13,19 +41,33 @@
         vimAlias = true;
         withNodeJs = true;
         withPython3 = true;
-        
+
+        utility.yazi-nvim = {
+          enable = true;
+          mappings.openYazi = "<leader>-";
+          setupOpts = {};
+        };
+
         # Leader key configuration
         globals = {
           mapleader = " ";
           maplocalleader = ",";
         };
-        
+
+        assistant.supermaven-nvim = { 
+          enable = true;
+        };
+
+        autocomplete.blink-cmp = {
+          enable = true;
+        };
+
         # Which-key for keybinding assistance
         binds.whichKey.enable = true;
-        
+
         # Control vendored keymaps (nvf's built-in keymaps)
         vendoredKeymaps.enable = true;
-        
+
         # Custom keymaps (these will show up in which-key)
         keymaps = [
           {
@@ -54,7 +96,11 @@
             mode = "n";
             silent = true;
             lua = true;
-            action = "require('conform').format()";
+            action = ''
+              function()
+                require('conform').format()
+              end
+            '';
             desc = "Format buffer";
           }
           {
@@ -62,11 +108,15 @@
             mode = "v";
             silent = true;
             lua = true;
-            action = "require('conform').format()";
+            action = ''
+              function()
+                require('conform').format()
+              end
+            '';
             desc = "Format selection";
           }
         ];
-        
+
         # Lualine statusline
         statusline.lualine = {
           enable = true;
@@ -76,13 +126,13 @@
           };
           globalStatus = true;
         };
-        
+
         # Custom plugins
         extraPlugins = {
           nvim-web-devicons = {
             package = pkgs.vimPlugins.nvim-web-devicons;
             setup = ''
-                require('nvim-web-devicons').setup()
+              require('nvim-web-devicons').setup()
             '';
           };
           alpha = {
@@ -93,26 +143,26 @@
             after = ["nvim-web-devicons"];
           };
         };
-        
+
         # Enable treesitter with all grammars
         treesitter = {
           enable = true;
           grammars = pkgs.vimPlugins.nvim-treesitter.allGrammars;
         };
-        
+
         # Colorscheme
         theme = {
           enable = true;
           name = "dracula";
           transparent = false;
         };
-        
+
         # Language settings
         languages = {
           enableFormat = true;
           enableTreesitter = true;
           enableExtraDiagnostics = true;
-          
+
           # Python
           python = {
             enable = true;
@@ -124,7 +174,7 @@
               type = ["black" "isort"];
             };
           };
-          
+
           # Bash
           bash = {
             enable = true;
@@ -136,7 +186,7 @@
               type = ["shfmt"];
             };
           };
-          
+
           # Nix
           nix = {
             enable = true;
@@ -148,7 +198,7 @@
               type = ["alejandra"];
             };
           };
-          
+
           # YAML
           yaml = {
             enable = true;
@@ -160,7 +210,7 @@
               type = ["prettier"];
             };
           };
-          
+
           # JSON
           json = {
             enable = true;
@@ -173,7 +223,7 @@
             };
           };
         };
-        
+
         # Formatter settings (conform-nvim)
         formatter = {
           conform-nvim = {
