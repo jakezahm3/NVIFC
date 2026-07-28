@@ -11,9 +11,20 @@
       vim = {
         viAlias = false;
         vimAlias = true;
+        withNodeJs = true;
+        withPython3 = true;
+        
+        # Leader key configuration
+        globals = {
+          mapleader = " ";
+          maplocalleader = ",";
+        };
         
         # Which-key for keybinding assistance
         binds.whichKey.enable = true;
+        
+        # Control vendored keymaps (nvf's built-in keymaps)
+        vendoredKeymaps.enable = true;
         
         # Lualine statusline
         statusline.lualine = {
