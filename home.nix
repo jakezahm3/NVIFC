@@ -26,6 +26,47 @@
         # Control vendored keymaps (nvf's built-in keymaps)
         vendoredKeymaps.enable = true;
         
+        # Custom keymaps (these will show up in which-key)
+        keymaps = [
+          {
+            key = "<leader>w";
+            mode = "n";
+            silent = true;
+            action = ":w<CR>";
+            desc = "Save";
+          }
+          {
+            key = "<leader>q";
+            mode = "n";
+            silent = true;
+            action = ":q<CR>";
+            desc = "Quit";
+          }
+          {
+            key = "<leader><space>";
+            mode = "n";
+            silent = true;
+            action = ":WhichKey<CR>";
+            desc = "Which-key menu";
+          }
+          {
+            key = "<leader>f";
+            mode = "n";
+            silent = true;
+            lua = true;
+            action = "require('conform').format()";
+            desc = "Format buffer";
+          }
+          {
+            key = "<leader>f";
+            mode = "v";
+            silent = true;
+            lua = true;
+            action = "require('conform').format()";
+            desc = "Format selection";
+          }
+        ];
+        
         # Lualine statusline
         statusline.lualine = {
           enable = true;
